@@ -12,9 +12,8 @@ export async function onRequest(context) {
     );
   }
 
-  console.log('TEST')
-
   try {
+
     // 2. Notion Database 쿼리 요청 (발행된 글만 최신순으로 가져오기)
     const response = await fetch(
       `https://api.notion.com/v1/databases/${NOTION_DATABASE_ID}/query`,
@@ -22,7 +21,7 @@ export async function onRequest(context) {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${NOTION_API_KEY}`,
-          'Notion-Version': '2022-06-28', // Notion API 공식 버전 명시 (필수 헤더)
+          // 'Notion-Version': '2022-06-28', // Notion API 공식 버전 명시 (필수 헤더)
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
@@ -51,12 +50,27 @@ export async function onRequest(context) {
     }
 
     const data = await response.json();
-    return new Response(JSON.stringify(data), { status: 200 });
+
+    const posts = data.results.map((post) => {
+      const titleProperty = post.properties['Title'].find((prop) => prop.type === 'title');
+
+      return {
+        id : post.id,
+        title: titleProperty ? titleProperty.title[0].plain_text : 'Untitled',
+        created: post.created_time,
+      }
+    });
+
+    return new Response(JSON.stringify(posts), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+
   } catch (error) {
-    console.error('Error fetching Notion posts:', error);
     return new Response(
       JSON.stringify({ error: 'Failed to fetch Notion posts' }),
       { status: 500 }
     );
   }
+  
 }
