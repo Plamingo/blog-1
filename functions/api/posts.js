@@ -21,7 +21,7 @@ export async function onRequest(context) {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${NOTION_API_KEY}`,
-          // 'Notion-Version': '2022-06-28', // Notion API 공식 버전 명시 (필수 헤더)
+          'Notion-Version': '2022-06-28', // Notion API 공식 버전 명시 (필수 헤더)
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
