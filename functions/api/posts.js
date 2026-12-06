@@ -52,7 +52,7 @@ export async function onRequest(context) {
     const data = await response.json();
 
     const posts = data.results.map((post) => {
-      const titleProperty = post.properties['Title'].find((prop) => prop.type === 'title');
+      const titleProperty = Object.values(post.properties).find((prop) => prop.type === 'title');
 
       return {
         id : post.id,
