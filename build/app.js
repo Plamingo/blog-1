@@ -195,12 +195,12 @@ function renderNavigationAndTags(posts) {
           data-tag="${tag}"
           class="tag-pill ${
             isActive
-              ? "rounded-full bg-indigo-500 px-4 py-1.5 text-xs font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all"
-              : "rounded-full border border-slate-800 bg-slate-900/80 px-4 py-1.5 text-xs font-medium text-slate-400 transition-all hover:border-slate-700 hover:text-white"
+              ? "rounded-full bg-euro-terracotta px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-all"
+              : "rounded-full border border-euro-border bg-euro-paper px-4 py-1.5 text-xs font-medium text-euro-muted transition-all hover:border-euro-ink/30 hover:text-euro-ink"
           }"
         >
-          ${tag === "ALL" ? "All Posts" : `#${tag}`}
-          <span class="ml-1 opacity-70">${count}</span>
+          ${tag === "ALL" ? "All Stories" : `#${tag}`}
+          <span class="ml-1 opacity-75">${count}</span>
         </button>`;
     })
     .join("");
