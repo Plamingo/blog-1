@@ -1,4 +1,22 @@
-import { CONFIG } from '../local_config.js';
+let CONFIG = {
+  API_BASE_URL: "",
+  BLOG_TITLE: "ATELIER LOG",
+};
+
+async function loadConfig() {
+  const isLocal =
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "localhost";
+
+  if (!isLocal) return; // 배포 환경에서는 local_config.js를 아예 요청하지 않음
+
+  try {
+    const mod = await import("./local_config.js");
+    if (mod.CONFIG) CONFIG = { ...CONFIG, ...mod.CONFIG };
+  } catch {
+    // 로컬에 local_config.js가 없으면 기본값 유지
+  }
+}
 
 const postGrid = document.getElementById("post-grid");
 const tagBar = document.getElementById("tag-bar");
@@ -308,5 +326,13 @@ function renderCards(posts) {
     .join("");
 }
 
-initDropdownMenus();
-fetchPosts();
+async function init() {
+  await loadConfig();
+  if (CONFIG.BLOG_TITLE && siteTitleEl) {
+    siteTitleEl.textContent = CONFIG.BLOG_TITLE;
+  }
+  initDropdownMenus();
+  fetchPosts();
+}
+
+init();
