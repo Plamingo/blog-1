@@ -11,7 +11,7 @@ async function loadConfig() {
   if (!isLocal) return; // 배포 환경에서는 local_config.js를 아예 요청하지 않음
 
   try {
-    const mod = await import("./local_config.js");
+    const mod = await import("../local_config.js");
     if (mod.CONFIG) CONFIG = { ...CONFIG, ...mod.CONFIG };
   } catch {
     // 로컬에 local_config.js가 없으면 기본값 유지
