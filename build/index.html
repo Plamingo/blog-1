@@ -4,8 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- type="module"은 기본적으로 defer처럼 동작합니다! -->
+  <script type="module" src="./app.js"></script> 
+
 </head>
 <body>
-  first blog
+  <main class="container">
+    <header style="margin-bottom: 2rem;">
+      <h1>TRENDY DEV LOG</h1>
+    </header>
+    <nav id="tag-bar"></nav>
+    <section id="post-grid"></section>
+  </main>
 </body>
 </html>

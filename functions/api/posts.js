@@ -51,16 +51,36 @@ export async function onRequest(context) {
 
     const data = await response.json();
 
+    // 3. Notion API 응답에서 필요한 필드만 추출하여 반환
     const posts = data.results.map((post) => {
       const props = post.properties;
-      // const titleProperty = Object.values(post.properties).find((prop) => prop.type === 'title');
-      // 웹페이지에 필요한 필드만 추출하여 반환 : id, title, created
+      
+      // 블로그에 필요한 필드만 추출하여 반환 : id, title, content, created
+      // return {
+      //   id : post.id,
+      //   title: props.Title ? props.Title.title[0].plain_text : 'Untitled',
+      //   content: props.Content?.rich_text[0]?.plain_text || '',
+      //   created: post.created_time,
+      // }
+
+      // 커버 이미지 추출 (외부 URL 또는 노션 업로드 파일)
+      const coverUrl =
+        post.cover?.external?.url ||
+        post.cover?.file?.url ||
+        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"; // 기본 썸네일
+
       return {
-        id : post.id,
-        title: props.Title ? props.Title.title[0].plain_text : 'Untitled',
-        content: props.Content?.rich_text[0]?.plain_text || '',
-        created: post.created_time,
-      }
+        id: post.id,
+        title: props.Title?.title?.[0]?.plain_text || "제목 없음",
+        slug: props.Slug?.rich_text?.[0]?.plain_text || post.id,
+        summary: props.Summary?.rich_text?.[0]?.plain_text || "",
+        date: props.Date?.date?.start || post.created_time.split("T")[0],
+        tags: props.Tags?.multi_select?.map((tag) => ({
+          name: tag.name,
+          color: tag.color,
+        })) || [],
+        cover: coverUrl,
+      };
     });
 
     // 4. CORS 및 캐시 헤더와 함께 응답 반환 (1분 캐시, 백그라운드 재검증)
