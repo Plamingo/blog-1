@@ -12,6 +12,8 @@ export async function onRequestGet(context) {
     );
   }
 
+  console.log ("테스트합니다.")
+
   try {
     // 2. Notion Database 쿼리 요청 (발행된 글만 최신순으로 가져오기)
     const response = await fetch(
