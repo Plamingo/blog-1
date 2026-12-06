@@ -53,17 +53,23 @@ export async function onRequest(context) {
 
     const posts = data.results.map((post) => {
       const titleProperty = Object.values(post.properties).find((prop) => prop.type === 'title');
-
+      // 웹페이지에 필요한 필드만 추출하여 반환 : id, title, created
       return {
         id : post.id,
         title: titleProperty ? titleProperty.title[0].plain_text : 'Untitled',
+        content: post.properties.Content.rich_text[0]?.plain_text || '',
         created: post.created_time,
       }
     });
 
-    return new Response(JSON.stringify(posts), {
+    // 4. CORS 및 캐시 헤더와 함께 응답 반환 (1분 캐시, 백그라운드 재검증)
+    return new Response(JSON.stringify({ posts }), {
       status: 200,
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      },
     });
 
   } catch (error) {
