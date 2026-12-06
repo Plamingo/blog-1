@@ -5,6 +5,7 @@ export async function onRequest(context) {
   const NOTION_API_KEY = env.NOTION_API_KEY;
   const NOTION_DATABASE_ID = env.NOTION_DATABASE_ID;
 
+  // 2. 환경변수가 설정되지 않은 경우 에러 반환
   if (!NOTION_API_KEY || !NOTION_DATABASE_ID) {
     return new Response(
       JSON.stringify({ error: 'NOTION_API_KEY or NOTION_DATABASE_ID is not set' }),
@@ -13,8 +14,7 @@ export async function onRequest(context) {
   }
 
   try {
-
-    // 2. Notion Database 쿼리 요청 (발행된 글만 최신순으로 가져오기)
+    // 3. Notion Database 쿼리 요청 (발행된 글만 최신순으로 가져오기)
     const response = await fetch(
       `https://api.notion.com/v1/databases/${NOTION_DATABASE_ID}/query`,
       {
@@ -51,7 +51,7 @@ export async function onRequest(context) {
 
     const data = await response.json();
 
-    // 3. Notion API 응답에서 필요한 필드만 추출하여 반환
+    // 4. Notion API 응답에서 필요한 필드만 추출하여 반환
     const posts = data.results.map((post) => {
       const props = post.properties;
       
@@ -71,7 +71,7 @@ export async function onRequest(context) {
 
       return {
         id: post.id,
-        title: props.Title?.title?.[0]?.plain_text || "제목 없음",
+        title: props.Title?.title?.[0]?.plain_text || "제목없음",
         slug: props.Slug?.rich_text?.[0]?.plain_text || post.id,
         summary: props.Summary?.rich_text?.[0]?.plain_text || "",
         date: props.Date?.date?.start || post.created_time.split("T")[0],
@@ -83,7 +83,7 @@ export async function onRequest(context) {
       };
     });
 
-    // 4. CORS 및 캐시 헤더와 함께 응답 반환 (1분 캐시, 백그라운드 재검증)
+    // 5. CORS 및 캐시 헤더와 함께 응답 반환 (1분 캐시, 백그라운드 재검증)
     return new Response(JSON.stringify({ posts }), {
       status: 200,
       headers: {

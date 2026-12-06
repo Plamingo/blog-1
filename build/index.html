@@ -1,21 +1,212 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- type="module"은 기본적으로 defer처럼 동작합니다! -->
-  <script type="module" src="./app.js"></script> 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRANDY TECH LOG</title>
 
+  <!-- Pretendard + Plus Jakarta Sans + 에디토리얼 세리프(Newsreader) 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            euro: {
+              cream: '#F8F6F1',          // 메인 배경 (웜 알라바스터)
+              linen: '#EFECE4',          // 서브 표면 / 스켈레톤 / 호버
+              paper: '#FFFFFF',          // 카드 표면
+              border: '#E2DDD2',         // 에디토리얼 헤어라인 보더
+              ink: '#1C1B18',            // 메인 텍스트 (딥 에스프레소)
+              muted: '#6B665C',          // 보조 텍스트 (웜 스톤)
+              terracotta: '#C45A3B',     // 메인 포인트 (테라코타)
+              terracottaDark: '#A34428', // 호버 시 진한 테라코타
+              olive: '#3B5243',          // 서브 포인트 (유러피안 올리브)
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <script type="module" src="./app.js"></script>
 </head>
-<body>
-  <main class="container">
-    <header style="margin-bottom: 2rem;">
-      <h1>TRENDY DEV LOG</h1>
-    </header>
-    <nav id="tag-bar"></nav>
-    <section id="post-grid"></section>
+<body class="bg-euro-cream text-euro-ink antialiased selection:bg-euro-terracotta/20 selection:text-euro-terracottaDark">
+
+  <!-- 은은한 웜 선라이트 그라데이션 배경 -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full bg-euro-terracotta/[0.06] blur-[110px]"></div>
+    <div class="absolute top-1/3 right-0 h-[320px] w-[420px] rounded-full bg-euro-olive/[0.05] blur-[100px]"></div>
+  </div>
+
+  <!-- ================= 상단 반투명 리넨 글래스 네비게이션 ================= -->
+  <header class="sticky top-0 z-50 border-b border-euro-border/80 bg-euro-cream/85 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      
+      <!-- 브랜드 로고 (파리지앵 부티크 스타일 모노그램) -->
+      <a href="#" data-filter-reset class="group flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-full border border-euro-ink/15 bg-euro-ink font-serif text-lg italic font-semibold text-euro-cream transition-transform duration-300 group-hover:scale-105">
+          N
+        </div>
+        <span id="site-title" class="font-serif text-xl font-semibold tracking-tight text-euro-ink">
+          ATELIER LOG
+        </span>
+      </a>
+
+      <!-- 데스크톱 메뉴 (자연스러운 드롭다운 포함) -->
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Main Navigation">
+        <button data-filter-reset class="rounded-full px-4 py-1.5 text-sm font-medium text-euro-muted transition-colors hover:bg-euro-linen hover:text-euro-ink">
+          Journal
+        </button>
+
+        <!-- 드롭다운 1: Notion 태그 연동 Topics -->
+        <div class="dropdown-group relative">
+          <button
+            type="button"
+            aria-expanded="false"
+            class="dropdown-trigger group flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium text-euro-muted transition-colors hover:bg-euro-linen hover:text-euro-ink"
+          >
+            <span>Topics</span>
+            <svg class="dropdown-chevron h-3.5 w-3.5 text-euro-muted transition-transform duration-200 ease-out" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- 드롭다운 패널 -->
+          <div class="dropdown-menu invisible absolute left-0 top-full w-64 origin-top-left translate-y-2 scale-95 pt-2.5 opacity-0 transition-all duration-200 ease-out">
+            <div class="rounded-2xl border border-euro-border bg-euro-paper/95 p-2 shadow-[0_20px_40px_-15px_rgba(28,27,24,0.12)] backdrop-blur-xl">
+              <div class="px-3 py-1.5 font-serif text-xs italic text-euro-muted">
+                Curated Categories
+              </div>
+              <div id="nav-topic-list" class="mt-1 flex flex-col gap-0.5">
+                <span class="px-3 py-2 text-xs text-euro-muted">카테고리 불러오는 중...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 드롭다운 2: 리치 아이콘 메뉴 (Collections) -->
+        <div class="dropdown-group relative">
+          <button
+            type="button"
+            aria-expanded="false"
+            class="dropdown-trigger group flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium text-euro-muted transition-colors hover:bg-euro-linen hover:text-euro-ink"
+          >
+            <span>Collections</span>
+            <svg class="dropdown-chevron h-3.5 w-3.5 text-euro-muted transition-transform duration-200 ease-out" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div class="dropdown-menu invisible absolute left-0 top-full w-80 origin-top-left translate-y-2 scale-95 pt-2.5 opacity-0 transition-all duration-200 ease-out">
+            <div class="grid gap-1 rounded-2xl border border-euro-border bg-euro-paper/95 p-2.5 shadow-[0_20px_40px_-15px_rgba(28,27,24,0.12)] backdrop-blur-xl">
+              <a href="#featured" class="group/item flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-euro-cream">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-euro-terracotta/10 text-euro-terracotta transition-colors group-hover/item:bg-euro-terracotta group-hover/item:text-white">
+                  ✦
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-euro-ink">Editor's Selection</div>
+                  <p class="text-xs text-euro-muted">가장 깊이 있게 다룬 커버 스토리</p>
+                </div>
+              </a>
+
+              <a href="#post-grid" class="group/item flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-euro-cream">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-euro-olive/10 text-euro-olive transition-colors group-hover/item:bg-euro-olive group-hover/item:text-white">
+                  ❧
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-euro-ink">Architecture & Dev</div>
+                  <p class="text-xs text-euro-muted">Cloudflare & Notion 아키텍처 노트</p>
+                </div>
+              </a>
+
+              <a href="#post-grid" class="group/item flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-euro-cream">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-700/10 text-amber-800 transition-colors group-hover/item:bg-amber-800 group-hover/item:text-white">
+                  ◈
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-euro-ink">Design & Aesthetics</div>
+                  <p class="text-xs text-euro-muted">타이포그래피와 인터랙션 영감</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#about" class="rounded-full px-4 py-1.5 text-sm font-medium text-euro-muted transition-colors hover:bg-euro-linen hover:text-euro-ink">
+          About
+        </a>
+      </nav>
+
+      <!-- 우측 라이브 배지 & 모바일 메뉴 버튼 -->
+      <div class="flex items-center gap-2.5">
+        <span class="hidden items-center gap-2 rounded-full border border-euro-olive/25 bg-euro-olive/10 px-3.5 py-1 text-xs font-medium text-euro-olive sm:inline-flex">
+          <span class="h-1.5 w-1.5 rounded-full bg-euro-olive"></span>
+          Notion Live
+        </span>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="메뉴 열기"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-euro-border bg-euro-paper text-euro-ink transition-colors hover:bg-euro-linen md:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 드로어 -->
+    <div id="mobile-drawer" class="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out md:hidden">
+      <div class="overflow-hidden border-t border-euro-border bg-euro-cream/95 px-4">
+        <div class="space-y-2 py-4">
+          <button data-filter-reset class="block w-full rounded-xl px-3 py-2 text-left text-sm font-medium text-euro-ink hover:bg-euro-linen">
+            Journal (All)
+          </button>
+          <div class="px-3 pt-2 font-serif text-xs italic text-euro-muted">Topics</div>
+          <div id="mobile-topic-list" class="flex flex-wrap gap-1.5 px-2 pb-2"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 에디토리얼 메인 콘텐츠 영역 ================= -->
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    
+    <!-- 매거진 마스트헤드(Masthead) 히어로 -->
+    <section class="mb-12 border-b border-euro-border pb-10">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="mb-3 font-serif text-sm italic tracking-wide text-euro-terracotta">
+            Issue No. 01 — Digital Atelier & Tech Archive
+          </p>
+          <h1 class="text-3xl font-bold leading-[1.2] tracking-tight text-euro-ink sm:text-5xl">
+            사유와 코드를 엮어내는 <br class="hidden sm:inline" />
+            <span class="font-serif italic font-medium text-euro-terracotta">Creative Journal</span>
+          </h1>
+        </div>
+        <p class="max-w-sm text-sm leading-relaxed text-euro-muted">
+          Notion의 기록들이 Cloudflare Edge를 거쳐 한 권의 매거진처럼 발행됩니다. 관심 있는 주제를 선택해 아티클을 읽어보세요.
+        </p>
+      </div>
+    </section>
+
+    <!-- 빠른 태그 필터 알약(Pill) 바 -->
+    <nav id="tag-bar" class="mb-8 flex flex-wrap items-center gap-2" aria-label="Post Tags"></nav>
+
+    <!-- 매거진 벤토 그리드 -->
+    <section id="post-grid" class="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"></section>
   </main>
+
 </body>
 </html>
