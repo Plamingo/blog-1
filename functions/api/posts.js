@@ -12,7 +12,7 @@ export async function onRequest(context) {
     );
   }
 
-  console.log ("테스트합니다.")
+  console.log('TEST')
 
   try {
     // 2. Notion Database 쿼리 요청 (발행된 글만 최신순으로 가져오기)
