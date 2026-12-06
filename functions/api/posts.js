@@ -1,4 +1,4 @@
-export async function onRequestGet(context) {
+export async function onRequest(context) {
   const { env } = context;
 
   // 1. Cloudflare 환경변수 확인
