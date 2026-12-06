@@ -100,7 +100,7 @@
             aria-expanded="false"
             class="dropdown-trigger group flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium text-euro-muted transition-colors hover:bg-euro-linen hover:text-euro-ink"
           >
-            <span>Collections</span>
+            <span>Editor's Pick</span>
             <svg class="dropdown-chevron h-3.5 w-3.5 text-euro-muted transition-transform duration-200 ease-out" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
@@ -183,21 +183,57 @@
   <!-- ================= 에디토리얼 메인 콘텐츠 영역 ================= -->
   <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     
-    <!-- 매거진 마스트헤드(Masthead) 히어로 -->
+    <!-- 매거진 마스트헤드(Masthead) 히어로 + 오늘의 명언 인터랙티브 위젯 -->
     <section class="mb-12 border-b border-euro-border pb-10">
-      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div class="max-w-2xl">
-          <p class="mb-3 font-serif text-sm italic tracking-wide text-euro-terracotta">
-            Issue No. 01 — Digital Atelier & Tech Archive
-          </p>
-          <h1 class="text-3xl font-bold leading-[1.2] tracking-tight text-euro-ink sm:text-5xl">
-            사유와 코드를 엮어내는 <br class="hidden sm:inline" />
-            <span class="font-serif italic font-medium text-euro-terracotta">Creative Journal</span>
+      <div class="grid items-end gap-8 lg:grid-cols-12">
+        
+        <!-- 좌측: 트렌디한 메인 카피 -->
+        <div class="lg:col-span-7">
+          <div class="mb-3.5 inline-flex items-center gap-2">
+            <span class="h-px w-6 bg-euro-terracotta"></span>
+            <p class="font-serif text-sm italic tracking-wide text-euro-terracotta">
+              Daily Inspiration &amp; Curated Objects
+            </p>
+          </div>
+
+          <h1 class="text-3xl font-bold leading-[1.22] tracking-tight text-euro-ink sm:text-5xl">
+            오늘을 힘나게 하는 한 문장,<br />
+            일상을 빛내는 <span class="font-serif italic font-medium text-euro-terracotta">Curated Picks</span>
           </h1>
+
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-euro-muted sm:text-base">
+            지친 하루에 작은 용기를 건네는 명언과, 매일의 일상을 기분 좋게 바꿔줄 감각적인 아이템을 엄선해 소개합니다.
+          </p>
         </div>
-        <p class="max-w-sm text-sm leading-relaxed text-euro-muted">
-          Notion의 기록들이 Cloudflare Edge를 거쳐 한 권의 매거진처럼 발행됩니다. 관심 있는 주제를 선택해 아티클을 읽어보세요.
-        </p>
+
+        <!-- 우측: 독자 흥미를 끄는 핵심 UI — '오늘의 한 문장' 셔플 카드 -->
+        <div class="lg:col-span-5">
+          <div class="relative overflow-hidden rounded-2xl border border-euro-border bg-euro-paper p-5 shadow-[0_12px_30px_-15px_rgba(28,27,24,0.08)]">
+            <div class="mb-3 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 font-serif text-xs italic text-euro-olive">
+                <span>✦</span> Today's Boost
+              </span>
+              <button
+                id="quote-shuffle-btn"
+                type="button"
+                class="group inline-flex items-center gap-1 rounded-full bg-euro-linen px-2.5 py-1 text-[11px] font-medium text-euro-muted transition-colors hover:bg-euro-terracotta hover:text-white"
+              >
+                <span>다른 문장</span>
+                <svg class="h-3 w-3 transition-transform duration-300 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+              </button>
+            </div>
+
+            <blockquote id="daily-quote-text" class="text-sm font-medium leading-relaxed text-euro-ink transition-opacity duration-200">
+              “작은 진전이라도 매일 쌓이면, 어느새 가장 멀리 와 있는 나를 만나게 됩니다.”
+            </blockquote>
+            <p id="daily-quote-author" class="mt-2.5 font-serif text-xs italic text-euro-muted">
+              — Daily Note
+            </p>
+          </div>
+        </div>
+
       </div>
     </section>
 

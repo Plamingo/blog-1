@@ -326,6 +326,39 @@ function renderCards(posts) {
     .join("");
 }
 
+/* =========================================================
+   6. 히어로 '오늘의 한 문장(Today's Boost)' 셔플 위젯
+   ========================================================= */
+function initDailyQuoteWidget() {
+  const quotes = [
+    { text: "작은 진전이라도 매일 쌓이면, 어느새 가장 멀리 와 있는 나를 만나게 됩니다.", author: "Daily Note" },
+    { text: "완벽한 타이밍을 기다리지 마세요. 지금의 작은 시작이 내일의 가장 큰 무기가 됩니다.", author: "Morning Ritual" },
+    { text: "좋은 물건 하나가 일상의 리듬을 바꾸고, 좋은 문장 하나가 하루의 방향을 바꿉니다.", author: "Maison Note" },
+    { text: "오늘 조금 흔들렸더라도 괜찮습니다. 뿌리 깊은 나무도 바람에는 흔들리며 자랍니다.", author: "Seneca Inspired" },
+    { text: "당신의 하루를 특별하게 만드는 건 거창한 사건이 아니라, 지금 선택한 작은 취향입니다.", author: "Curated Life" },
+  ];
+
+  const textEl = document.getElementById("daily-quote-text");
+  const authorEl = document.getElementById("daily-quote-author");
+  const btn = document.getElementById("quote-shuffle-btn");
+  if (!textEl || !btn) return;
+
+  let currentIndex = 0;
+
+  btn.addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % quotes.length;
+    textEl.classList.add("opacity-0");
+    authorEl.classList.add("opacity-0");
+
+    setTimeout(() => {
+      textEl.textContent = `“${quotes[currentIndex].text}”`;
+      authorEl.textContent = `— ${quotes[currentIndex].author}`;
+      textEl.classList.remove("opacity-0");
+      authorEl.classList.remove("opacity-0");
+    }, 180);
+  });
+}
+
 async function init() {
   await loadConfig();
   if (CONFIG.BLOG_TITLE && siteTitleEl) {
@@ -333,6 +366,7 @@ async function init() {
   }
   initDropdownMenus();
   fetchPosts();
+  initDailyQuoteWidget();
 }
 
 init();
