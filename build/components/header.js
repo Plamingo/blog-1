@@ -13,11 +13,7 @@ export const HEADER_NAV_DATA = [
     href: './index.html',
     children: [
       { label: 'IT Review',     href: './index.html?category=new' },
-      { label: "Editor's pick",     href: './index.html?category=all' },
-      { label: 'Tops',    href: './index.html?category=tops' },
-      { label: 'Bottoms', href: './index.html?category=bottoms' },
-      { label: 'Outers',  href: './index.html?category=outers' },
-      { label: 'Acc',     href: './index.html?category=acc' },
+      { label: "여행정보",     href: './index.html?category=all' },
       { label: 'Sale',    href: './index.html?category=sale', highlight: true },
     ],
   },
@@ -27,6 +23,7 @@ export const HEADER_NAV_DATA = [
     href: './index.html',
     children: [
       { label: 'IT',     href: './index.html?category=new' },
+      { label: '음식',     href: './index.html?category=new' },
     ],
   },
   { label: 'About', icon: 'about', href: './pages/info.html' },
@@ -237,13 +234,14 @@ export function mountHeader(selector = '#site-header', options = {}) {
     renderRecentSearches();
   });
 
-  // 최근검색어목록 닫기 : 키보드 ESC or 외부 클릭시 닫기
+  // 최근검색어목록 닫기 : 외부영역 클릭시 닫기
   document.addEventListener('click', (e) => {
     if (!searchBar.contains(e.target)) {
       recentBox.classList.add('hidden');
     }
   });
 
+  // 최근검색어목록 닫기 : ESC keydown
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       recentBox.classList.add('hidden');

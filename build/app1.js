@@ -6,7 +6,7 @@ const isLocal = window.location.hostname === '127.0.0.1' || window.location.host
 const API_BASE_URL = isLocal ? 'https://blog-1-6628v1.pages.dev' : '';
 
 // 상태 관리
-let posts = [];
+let POSTS = [];
 let CATEGORY_TREE = [];
 let selectedParent = '전체';
 let selectedChild = null;
@@ -261,8 +261,14 @@ async function renderDetailView(postId) {
     .join('');
 
   // 이전 글 / 다음 글 버튼 (UUID 문자열 따옴표 처리)
-  const prevPost = POSTS[index + 1];
-  const nextPost = POSTS[index - 1];
+  const sameCategoryPosts = POSTS.filter(
+    (p) => p.parent === post.parent && p.child === post.child
+  );
+  const categoryIndex = sameCategoryPosts.findIndex(
+    (p) => String(p.id) === String(post.id)
+  );
+  const prevPost = sameCategoryPosts[categoryIndex + 1];
+  const nextPost = sameCategoryPosts[categoryIndex - 1];
 
   document.getElementById('prev-post-slot').innerHTML = prevPost
     ? `
