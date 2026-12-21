@@ -1,0 +1,5 @@
+@font-face { font-family: 'Pretendard'; src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2'); font-weight: 45 920; font-style: normal; font-display: swap; }
+body { font-family: 'Pretendard', -apple-system, sans-serif; font-weight: 700;}
+.nav-underline { position: relative; }
+.nav-underline::after { content:''; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px; background-color: currentColor; transform: scaleX(0); transform-origin: center; transition: transform 0.3s ease; will-change: transform; }
+.nav-underline:hover::after, .group:hover .nav-underline::after { transform: scaleX(1); }
