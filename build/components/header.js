@@ -6,7 +6,7 @@ const MENU_ICONS = {
 };
 
 export const HEADER_NAV_DATA = [
-  { label: 'Archive', icon: 'archive', href: '/build/index.html' },
+  { label: 'Archive', icon: 'archive', href: '/index.html' },
   {
     label: 'Review',
     icon: 'review',
@@ -34,7 +34,7 @@ const HEADER_TEMPLATE = `
     <div class="max-w-[1440px] mx-auto px-4 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-6">
       
       <div class="flex items-center gap-8 xl:gap-10">
-        <a id="headerHomeLink" href="/build/index.html" class="inline-flex items-center shrink-0">
+        <a id="headerHomeLink" href="/index.html" class="inline-flex items-center shrink-0">
           <span class="brand-logo text-xl lg:text-2xl font-extrabold tracking-[0.14em] uppercase text-black
           leading-none">wikinotion</span>
         </a>

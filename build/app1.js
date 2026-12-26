@@ -3,7 +3,7 @@ import { mountHeader } from './components/header.js';
 
 // 환경별 API 주소 자동설정 및 동적 상태 초기화
 const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
-const API_BASE_URL = isLocal ? 'https://blog-1-6628v1.pages.dev' : '';
+const API_BASE_URL = isLocal ? 'https://wiki-pick.pages.dev' : '';
 
 // 상태 관리
 let POSTS = [];
