@@ -26,7 +26,7 @@ export const HEADER_NAV_DATA = [
       { label: '음식',     href: './index.html?category=new' },
     ],
   },
-  { label: 'About', icon: 'about', href: '/build/pages/info.html' },
+  { label: 'About', icon: 'about', href: '/pages/info.html' },
 ];
 
 const HEADER_TEMPLATE = `
